@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0b10">
+<title>عيد ميلاد سعيد 🤍</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1a0b10;--bg2:#2a1019;--ink:#f5e9dc;--mute:#c9b3a6;--gold:#d9b26f;--rose:#d4607a;--card:rgba(255,240,230,.07);--line:rgba(217,178,111,.28)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;overflow-x:hidden}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+canvas#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.step{position:relative;z-index:1;min-height:100svh;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(28px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));text-align:center}
+.step.on{display:flex;animation:in .9s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+h1,h2{font-family:'Aref Ruqaa',serif;font-weight:700;margin:0;line-height:1.35;color:var(--gold)}
+h1{font-size:clamp(40px,12vw,76px)}h2{font-size:clamp(28px,7vw,42px)}
+p{margin:0;color:var(--mute);font-size:17px;line-height:1.9;max-width:34em}
+.btn{font:700 17px 'Tajawal',sans-serif;color:#2a1019;background:linear-gradient(180deg,#ecc98a,var(--gold));border:0;border-radius:999px;padding:14px 34px;cursor:pointer;box-shadow:0 6px 24px rgba(217,178,111,.28);transition:transform .2s,box-shadow .2s}
+.btn:active{transform:scale(.95)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--line);box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dots{position:fixed;top:max(14px,env(safe-area-inset-top));left:0;right:0;z-index:5;display:flex;justify-content:center;gap:8px}
+.dots i{width:7px;height:7px;border-radius:9px;background:var(--line);transition:.4s}
+.dots i.on{width:24px;background:var(--gold)}
+
+/* intro */
+.heart{width:120px;height:120px;position:relative;cursor:pointer;animation:beat 1.4s infinite}
+.heart svg{width:100%;height:100%;filter:drop-shadow(0 0 22px rgba(212,96,122,.6))}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1)}}
+.hint{font-size:14px;opacity:.7;animation:fl 2.4s infinite}
+@keyframes fl{50%{opacity:.25}}
+
+/* cake */
+.cake{position:relative;width:230px;height:210px;margin-top:30px}
+.tier{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px 14px 10px 10px}
+.t1{bottom:0;width:230px;height:70px;background:linear-gradient(#f3d9c6,#e3b79c)}
+.t2{bottom:70px;width:170px;height:60px;background:linear-gradient(#d4607a,#a93f5c)}
+.t3{bottom:130px;width:110px;height:46px;background:linear-gradient(#f3d9c6,#e3b79c)}
+.t2:before,.t3:before{content:"";position:absolute;inset:0 0 auto;height:14px;border-radius:14px 14px 40% 40%;background:rgba(255,255,255,.55)}
+.candle{position:absolute;bottom:176px;width:8px;height:38px;border-radius:3px;background:linear-gradient(#fff,#e9d4c4);cursor:pointer}
+.candle:after{content:"";position:absolute;top:-24px;left:50%;width:14px;height:24px;margin-left:-7px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(#fff6c8,#ffb441 60%,transparent 72%);box-shadow:0 0 24px 8px rgba(255,180,65,.55);transform-origin:50% 100%;animation:flame .35s infinite alternate;transition:opacity .4s,transform .4s}
+.candle.off:after{opacity:0;transform:scale(0)}
+.candle:before{content:"";position:absolute;inset:-40px -22px}
+@keyframes flame{from{transform:rotate(-4deg) scaleY(1)}to{transform:rotate(4deg) scaleY(1.12)}}
+
+/* paper video */
+.stage{perspective:900px;width:min(86vw,340px)}
+.paper{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px var(--line);transform-style:preserve-3d;transition:transform .15s;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -10px}}
+.paper video{display:block;width:100%;aspect-ratio:1080/1552;object-fit:cover;background:#000}
+.play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(26,11,16,.35);cursor:pointer;transition:opacity .4s}
+.play span{width:76px;height:76px;border-radius:50%;background:rgba(245,233,220,.92);display:grid;place-items:center;color:#2a1019;font-size:30px;padding-right:0;animation:beat 1.6s infinite}
+.paper.go .play{opacity:0;pointer-events:none}
+
+/* games */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tabs button{font:500 15px 'Tajawal';color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 18px;cursor:pointer}
+.tabs button.on{color:#2a1019;background:var(--gold);border-color:var(--gold)}
+.game{display:none;width:min(92vw,380px);flex-direction:column;align-items:center;gap:12px}
+.game.on{display:flex}
+.arena{position:relative;width:100%;height:300px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;touch-action:manipulation}
+.fh{position:absolute;top:-40px;font-size:34px;line-height:1;background:none;border:0;padding:6px;cursor:pointer;animation:fall linear forwards;user-select:none}
+@keyframes fall{to{transform:translateY(360px)}}
+.hud{display:flex;gap:22px;font-weight:700;color:var(--gold);font-size:18px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.card{aspect-ratio:3/4;perspective:500px;cursor:pointer;border:0;background:none;padding:0}
+.card div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.card.f div{transform:rotateY(180deg)}
+.card b{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;backface-visibility:hidden;font-size:32px}
+.card .a{background:linear-gradient(145deg,#3a1522,#22090f);border:1px solid var(--line);color:var(--gold);font-size:22px}
+.card .b{transform:rotateY(180deg);background:var(--ink)}
+.card.m .b{background:#f7c8d2}
+.reason{min-height:150px;width:100%;display:grid;place-items:center;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;font-family:'Aref Ruqaa',serif;font-size:24px;line-height:1.9;color:var(--ink);transition:opacity .3s}
+
+/* flip prompt */
+.banner{position:fixed;z-index:80;top:max(12px,env(safe-area-inset-top));left:50%;width:min(92vw,420px);transform:translate(-50%,-160%);display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:20px;background:rgba(245,233,220,.96);color:#2a1019;box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .7s cubic-bezier(.2,1.2,.3,1)}
+.banner.show{transform:translate(-50%,0)}
+.banner strong{display:block;font-size:19px}.banner small{font-size:14px;opacity:.75}
+.ph{flex:none;width:26px;height:44px;border:3px solid #2a1019;border-radius:7px;animation:rot 2.6s ease-in-out infinite}
+@keyframes rot{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+#theater{position:fixed;inset:0;z-index:90;background:#000;display:none;align-items:center;justify-content:center}
+#theater.on{display:flex}
+#theater video{width:100%;height:100%;object-fit:contain}
+#end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(10,3,6,.82)}
+#end.on{display:flex}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas><canvas id="fx"></canvas>
+<div class="dots" id="dots"></div>
+
+<section class="step on" id="s0">
+  <div class="heart" id="open"><svg viewBox="0 0 24 24"><path fill="#d4607a" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2 0 3.4 1.1 4.2 2.4h3.6C14.6 6.1 16 5 18 5c3.4 0 5.1 3.400 3.600 6.800C19.500 16.400 12 21 12 21z"/></svg></div>
+  <h1 id="hello">كل عام وأنتِ حبي</h1>
+  <p>في شي صغير جهزته إلج… افتحيه بهدوء</p>
+  <span class="hint">اضغطي على القلب</span>
+</section>
+
+<section class="step" id="s1">
+  <h2>اطفي الشموع واطلبي أمنية</h2>
+  <p>اضغطي على كل شمعة</p>
+  <div class="cake"><div class="tier t1"></div><div class="tier t2"></div><div class="tier t3"></div>
+    <div class="candle" style="left:78px"></div><div class="candle" style="left:111px"></div><div class="candle" style="left:144px"></div></div>
+  <button class="btn" id="n1" style="visibility:hidden">كملي ←</button>
+</section>
+
+<section class="step" id="s2">
+  <h2>ورقة كتبتها إلج</h2>
+  <div class="stage" id="stage"><div class="paper" id="paper">
+    <video id="vp" src="paper.mp4" playsinline preload="auto"></video>
+    <div class="play" id="pl"><span>▶</span></div></div></div>
+  <button class="btn" id="n2">كملي ←</button>
+</section>
+
+<section class="step" id="s3">
+  <h2>شوية لعب</h2>
+  <div class="tabs" id="tabs"><button class="on" data-g="0">اصطادي القلوب</button><button data-g="1">لعبة الذاكرة</button><button data-g="2">ليش أحبج</button></div>
+
+  <div class="game on" id="g0">
+    <div class="hud"><span>النقاط: <b id="sc">0</b></span><span>الوقت: <b id="tm">20</b></span></div>
+    <div class="arena" id="arena"></div>
+    <button class="btn ghost" id="st">ابدأ</button>
+  </div>
+  <div class="game" id="g1">
+    <div class="hud"><span>الحركات: <b id="mv">0</b></span></div>
+    <div class="mem" id="mem"></div>
+    <button class="btn ghost" id="mr">إعادة</button>
+  </div>
+  <div class="game" id="g2">
+    <div class="reason" id="rs">اضغطي الزر وشوفي</div>
+    <button class="btn" id="rb">سبب جديد ♥</button>
+  </div>
+  <button class="btn" id="n3">الختام ←</button>
+</section>
+
+<section class="step" id="s4">
+  <h2>باقي شي أخير</h2>
+  <p>جهزت إلج شي من القلب… بس لازم تسوين خطوة وحدة</p>
+  <button class="btn" id="arm">جاهزة</button>
+</section>
+
+<div class="banner" id="bn"><div class="ph"></div><div><strong>اقلبي الهاتف</strong><small>دوري الشاشة بشكل أفقي حتى يبدأ</small></div></div>
+<div id="theater"><video id="vq" src="poem.mp4" playsinline preload="auto"></video>
+  <div id="end"><h1>عيد ميلاد سعيد</h1><p>وكل سنة وأنتِ بقلبي</p><div class="row"><button class="btn" id="rp">إعادة</button><button class="btn ghost" id="cl">رجوع</button></div></div></div>
+
+<script>
+/* ===== إعدادات تگدرين تعدلينها ===== */
+const NAME = "";  // اكتبي الاسم هنا مثلاً "سارة" (اتركيه فاضي إذا ماتريدين)
+const REASONS = [
+  "لأن ضحكتج تصلّح يومي كله",
+  "لأن وياج الوقت يمشي بهدوء",
+  "لأنج الأمان اللي أرجعله",
+  "لأن أبسط شي منج يفرحني",
+  "لأنج مو مثل أحد… ولا أحد مثلج",
+  "لأن قلبي يعرفج قبل عيوني"
+];
+const EMOJI = ["💍","🌹","🎂","💌"];
+/* =================================== */
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+if(NAME) $("#hello").textContent = "كل عام وأنتِ حبي يا " + NAME;
+let cur=0; const steps=$$(".step");
+$("#dots").innerHTML = steps.map(()=>"<i></i>").join("");
+function go(n){steps[cur].classList.remove("on");cur=n;steps[n].classList.add("on");
+  $$("#dots i").forEach((d,i)=>d.classList.toggle("on",i===n));scrollTo(0,0);}
+go(0);
+
+/* خلفية قلوب */
+const bg=$("#bg"),bc=bg.getContext("2d");let W,H,P=[];
+function rs(){W=bg.width=fx.width=innerWidth;H=bg.height=fx.height=innerHeight}
+const fx=$("#fx"),fc=fx.getContext("2d");rs();addEventListener("resize",rs);
+for(let i=0;i<26;i++)P.push({x:Math.random()*W,y:Math.random()*H,s:6+Math.random()*14,v:.2+Math.random()*.5,p:Math.random()*6,a:.08+Math.random()*.16});
+function hp(c,x,y,s){c.beginPath();c.moveTo(x,y+s*.3);c.bezierCurveTo(x,y-s*.3,x-s,y-s*.3,x-s,y+s*.3);c.bezierCurveTo(x-s,y+s*.8,x,y+s*1.1,x,y+s*1.4);c.bezierCurveTo(x,y+s*1.1,x+s,y+s*.8,x+s,y+s*.3);c.bezierCurveTo(x+s,y-s*.3,x,y-s*.3,x,y+s*.3);c.fill()}
+let F=[];
+function burst(x,y,n=40,heart=true){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*6;
+  F.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,g:.14,l:1,h:heart&&Math.random()<.5,s:5+Math.random()*7,c:["#d9b26f","#d4607a","#f5e9dc","#ffb441"][i%4]})}}
+function loop(t){bc.clearRect(0,0,W,H);
+  P.forEach(p=>{p.y-=p.v;if(p.y<-30){p.y=H+30;p.x=Math.random()*W}bc.fillStyle=`rgba(212,96,122,${p.a})`;hp(bc,p.x+Math.sin(t/1500+p.p)*18,p.y,p.s)});
+  fc.clearRect(0,0,W,H);
+  F=F.filter(f=>f.l>0);F.forEach(f=>{f.vy+=f.g;f.x+=f.vx;f.y+=f.vy;f.l-=.012;fc.globalAlpha=Math.max(f.l,0);fc.fillStyle=f.c;
+    f.h?hp(fc,f.x,f.y,f.s*.7):fc.fillRect(f.x,f.y,f.s,f.s*.6)});fc.globalAlpha=1;
+  requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+addEventListener("pointerdown",e=>burst(e.clientX,e.clientY,7));
+
+/* فتح */
+let audioUnlocked=false;
+function unlock(){if(audioUnlocked)return;audioUnlocked=true;const v=$("#vq");v.play().then(()=>{v.pause();v.currentTime=0}).catch(()=>{})}
+$("#open").onclick=e=>{unlock();burst(e.clientX,e.clientY,60);setTimeout(()=>go(1),700)};
+
+/* الشموع */
+$$(".candle").forEach(c=>c.onclick=e=>{c.classList.add("off");burst(e.clientX,e.clientY,10,false);
+  if($$(".candle.off").length===3){const r=$(".cake").getBoundingClientRect();
+    for(let i=0;i<6;i++)setTimeout(()=>burst(Math.random()*W,H*.3,60),i*250);
+    navigator.vibrate&&navigator.vibrate([60,40,60]);$("#n1").style.visibility="visible"}});
+$("#n1").onclick=()=>go(2);
+
+/* فيديو الورقة + ميلان ثلاثي الأبعاد */
+const paper=$("#paper"),vp=$("#vp");
+$("#pl").onclick=e=>{paper.classList.add("go");vp.play();burst(e.clientX,e.clientY,40)};
+vp.onclick=()=>vp.paused?vp.play():vp.pause();
+function tilt(e){const r=paper.getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.5),y=((e.clientY-r.top)/r.height-.5);
+  paper.style.transform=`rotateY(${x*16}deg) rotateX(${-y*16}deg)`}
+$("#stage").addEventListener("pointermove",tilt);
+$("#stage").addEventListener("pointerleave",()=>paper.style.transform="");
+$("#n2").onclick=()=>{vp.pause();go(3)};
+
+/* الألعاب */
+$$("#tabs button").forEach(b=>b.onclick=()=>{$$("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  $$(".game").forEach((g,i)=>g.classList.toggle("on",i==b.dataset.g))});
+/* 1 اصطياد القلوب */
+let score=0,time=20,run=null,spawn=null;
+$("#st").onclick=()=>{clearInterval(run);clearInterval(spawn);score=0;time=20;$("#sc").textContent=0;$("#tm").textContent=20;$("#arena").innerHTML="";$("#st").textContent="دا يلعب…";
+  spawn=setInterval(()=>{const h=document.createElement("button");h.className="fh";h.textContent=["❤️","💖","🌹","💝"][Math.random()*4|0];
+    h.style.left=Math.random()*85+"%";h.style.animationDuration=(2+Math.random()*1.8)+"s";
+    h.onpointerdown=e=>{e.stopPropagation();score++;$("#sc").textContent=score;burst(e.clientX,e.clientY,10);h.remove()};
+    h.onanimationend=()=>h.remove();$("#arena").appendChild(h)},430);
+  run=setInterval(()=>{$("#tm").textContent=--time;if(time<=0){clearInterval(run);clearInterval(spawn);$("#st").textContent="مرة ثانية";
+    $("#arena").innerHTML=`<div class="reason" style="height:100%;border:0">اصطدتي ${score} قلب… وقلبي كله إلج 🤍</div>`;
+    if(score>=10)for(let i=0;i<4;i++)setTimeout(()=>burst(Math.random()*W,H*.4,50),i*200)}},1000)};
+/* 2 الذاكرة */
+let opn=[],lock=false,moves=0,matched=0;
+function mem(){const m=$("#mem");m.innerHTML="";moves=0;matched=0;opn=[];$("#mv").textContent=0;
+  [...EMOJI,...EMOJI].sort(()=>Math.random()-.5).forEach(e=>{const c=document.createElement("button");c.className="card";c.dataset.e=e;
+    c.innerHTML=`<div><b class="a">♥</b><b class="b">${e}</b></div>`;
+    c.onclick=()=>{if(lock||c.classList.contains("f"))return;c.classList.add("f");opn.push(c);
+      if(opn.length===2){moves++;$("#mv").textContent=moves;lock=true;const[a,b]=opn;
+        if(a.dataset.e===b.dataset.e){a.classList.add("m");b.classList.add("m");opn=[];lock=false;matched++;
+          if(matched===4){const r=c.getBoundingClientRect();burst(r.left,r.top,80)}}
+        else setTimeout(()=>{a.classList.remove("f");b.classList.remove("f");opn=[];lock=false},800)}};
+    m.appendChild(c)})}
+$("#mr").onclick=mem;mem();
+/* 3 أسباب */
+let ri=-1;$("#rb").onclick=e=>{let n;do{n=Math.random()*REASONS.length|0}while(n===ri&&REASONS.length>1);ri=n;
+  const r=$("#rs");r.style.opacity=0;setTimeout(()=>{r.textContent=REASONS[n];r.style.opacity=1},250);burst(e.clientX,e.clientY,25)};
+$("#n3").onclick=()=>go(4);
+
+/* الختام: اقلبي الهاتف */
+const touch=matchMedia("(pointer:coarse)").matches,bn=$("#bn"),th=$("#theater"),vq=$("#vq");
+let armed=false,sawPortrait=false,playing=false;
+const land=()=>innerWidth>innerHeight;
+function show(){playing=true;th.classList.add("on");$("#end").classList.remove("on");vq.currentTime=0;vq.play().catch(()=>{$("#end").classList.add("on")});
+  bn.classList.remove("show");try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()}catch(e){}}
+function check(){if(!armed)return;
+  if(!land()){sawPortrait=true;if(playing&&touch){vq.pause();th.classList.remove("on");playing=false;bn.classList.add("show")}return}
+  if(land()&&sawPortrait&&!playing&&touch)show()}
+$("#arm").onclick=()=>{armed=true;sawPortrait=!land();unlock();
+  $("#arm").style.display="none";navigator.vibrate&&navigator.vibrate([200,100,200]);
+  setTimeout(()=>bn.classList.add("show"),300);
+  const fb=document.createElement("button");fb.className="btn ghost";fb.textContent="الدوران مقفل؟ اضغطي هنا";fb.style.opacity=0;fb.style.transition="opacity 1s";
+  $("#s4").appendChild(fb);fb.onclick=show;setTimeout(()=>fb.style.opacity=1,5000);
+  if(!touch)bn.onclick=show};
+addEventListener("resize",check);addEventListener("orientationchange",()=>setTimeout(check,250));
+vq.onended=()=>{$("#end").classList.add("on");for(let i=0;i<5;i++)setTimeout(()=>burst(Math.random()*W,H*.4,60),i*300)};
+$("#rp").onclick=()=>{$("#end").classList.remove("on");vq.currentTime=0;vq.play()};
+$("#cl").onclick=()=>{th.classList.remove("on");playing=false;if(document.fullscreenElement)document.exitFullscreen()};
+</script>
+</body>
+</html>
